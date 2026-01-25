@@ -45,24 +45,24 @@ function ChatHeader() {
             <UserIcon className="w-5 h-5 text-neutral-500" />
         </div>
         <div>
-            <div className="text-xl font-bold text-neutral-700">
-                User 1 <span className="text-neutral-500 pl-1">(@user1)</span>
+            <div className="text-xl font-bold text-foreground">
+                User 1 <span className="text-foreground-2 pl-1">(@user1)</span>
             </div>
-            <div className="text-sm font-medium text-neutral-500">
+            <div className="text-sm font-medium text-foreground-2">
                 Offline - Last seen at 12:00 PM
             </div>
         </div>
         <div className="flex items-center gap-2 ml-auto">
-            <Button variant="ghost" size="icon" className="bg-neutral-100 hover:bg-neutral-200">
+            <Button variant="ghost" size="icon" className="bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700">
                 <PhoneIcon />
             </Button>
-            <Button variant="ghost" size="icon" className="bg-neutral-100 hover:bg-neutral-200">
+            <Button variant="ghost" size="icon" className="bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700">
                 <VideoIcon />
             </Button>
-            <Button variant="ghost" size="icon" className="bg-neutral-100 hover:bg-neutral-200">
+            <Button variant="ghost" size="icon" className="bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700">
                 <UserPlusIcon />
             </Button>
-            <Button variant="ghost" size="icon" className="bg-neutral-100 hover:bg-neutral-200">
+            <Button variant="ghost" size="icon" className="bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700">
                 <OctagonAlertIcon />
             </Button>
         </div>
