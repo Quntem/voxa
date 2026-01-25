@@ -71,9 +71,9 @@ function ChatHeader() {
 
 function ChatInput() {
     return <div className="flex items-center gap-4 m-6 pt-6 font-medium text-lg border-t border-neutral-200" style={{ width: 'calc(100% - 48px)' }}>
-        <InputGroup>
-            <InputGroupInput placeholder="Message..." />
-            <InputGroupButton>
+        <InputGroup className="h-[45px] flex flex-row rounded-lg">
+            <InputGroupInput placeholder="Send a message..." className="w-full pl-4" />
+            <InputGroupButton variant="default" size="icon-sm" className="mr-1.5">
                 <SendIcon />
             </InputGroupButton>
         </InputGroup>

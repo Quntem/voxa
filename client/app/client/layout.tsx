@@ -13,6 +13,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                     <SidebarInput placeholder="Search..." />
                 </div>
             </SidebarHeader> */}
+            <SidebarHeader className="pb-0">
+                <img src="/voxalogo.svg" alt="VOXA" className="w-[30px] h-[30px] p-1" />
+            </SidebarHeader>
             <SidebarContent className="gap-0">
                 <SidebarGroup>
                     <SidebarGroupLabel>
