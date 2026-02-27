@@ -9,7 +9,7 @@ function createWindow() {
         },
     });
 
-    win.loadURL("http://localhost:3000/client");
+    win.loadURL("https://localhost:3002/client");
 }
 
 app.whenReady().then(createWindow);

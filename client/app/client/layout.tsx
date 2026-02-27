@@ -1,8 +1,20 @@
+"use client"
 import { SidebarItem } from "@/components/custom/sidebar";
-import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarMenuButton, SidebarProvider, SidebarRail } from "@/components/ui/sidebar";
-import { DiamondPlusIcon, GroupIcon, MessageCircleIcon, SettingsIcon, UsersIcon } from "lucide-react";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarMenuButton, SidebarProvider, SidebarRail } from "@/components/ui/sidebar";
+import { DiamondPlusIcon, DoorOpenIcon, GroupIcon, MessageCircleIcon, SettingsIcon, UserIcon, UsersIcon } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
+    const router = useRouter();
+    const authState = authClient.useSession();
+    useEffect(() => {
+        if (authState.data == null && !authState.isPending && !authState.isRefetching) {
+            router.push("/auth/login")
+        }
+    }, [authState])
     return <SidebarProvider className="flex flex-row flex-1" defaultOpen={false}>
         <Sidebar className="gap-0" collapsible="icon">
             {/* <SidebarHeader className="pb-0">
@@ -37,6 +49,25 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                     </SidebarGroupContent>
                 </SidebarGroup>
             </SidebarContent>
+            <SidebarFooter className="gap-0 p-0">
+                <SidebarGroup>
+                    <SidebarGroupLabel>
+                        You
+                    </SidebarGroupLabel>
+                    <SidebarGroupContent>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger className="w-full">
+                                <SidebarItem Icon={UserIcon} label={authState.data?.user.name || "User"} />
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent>
+                                <DropdownMenuItem onClick={() => authClient.signOut().then(() => router.push("/auth/login"))}>
+                                    <DoorOpenIcon /> Sign out
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </SidebarGroupContent>
+                </SidebarGroup>
+            </SidebarFooter>
             <SidebarRail />
         </Sidebar>
         {children}
