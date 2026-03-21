@@ -9,7 +9,7 @@ import { useChannels, useDirects } from "@/lib/channels";
 
 export default function ClientPage({ children }: { children: React.ReactNode }) {
     const directs = useDirects()
-    return <div className="flex flex-row flex-1">
+    return <div className="flex flex-row flex-1 [&_button]:cursor-pointer">
         <Sidebar className="static">
             {/* <SidebarTrigger className="ml-2 mt-2" /> */}
             <SidebarContent>
