@@ -6,6 +6,22 @@ import { authClient } from "@/lib/auth-client";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+
+export function UserItem({ user, Extra, onClick }: { user: any, Extra?: JSX.Element, onClick?: () => void }) {
+    return (
+        <div className="flex items-center gap-2" onClick={onClick}>
+            <Avatar className="border border-1" style={{ fontSize: "14px", fontWeight: "400" }}>
+                <AvatarFallback style={{ color: "var(--qu-text)" }}>{user.name.charAt(0).toUpperCase() + user.name.charAt(1).toUpperCase()}</AvatarFallback>
+            </Avatar>
+            <div className="grid flex-1 text-left leading-tight">
+                <span className="truncate font-semibold text-sm color-[var(--qu-text)]">{user.name}</span>
+                <span className="truncate opacity-70 text-xs color-[var(--qu-text-secondary)]">{user.email}</span>
+            </div>
+            {Extra}
+        </div>
+    );
+}
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
     const router = useRouter();
@@ -60,6 +76,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                                 <SidebarItem Icon={UserIcon} label={authState.data?.user.name || "User"} />
                             </DropdownMenuTrigger>
                             <DropdownMenuContent>
+                                <div className="p-2">
+                                    <UserItem user={authState.data?.user} />
+                                </div>
                                 <DropdownMenuItem onClick={() => authClient.signOut().then(() => router.push("/auth/login"))}>
                                     <DoorOpenIcon /> Sign out
                                 </DropdownMenuItem>
